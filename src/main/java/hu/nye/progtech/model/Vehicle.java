@@ -1,13 +1,13 @@
 package hu.nye.progtech.model;
+
 import java.util.Objects;
-public class Vehicle{
-    // các thuộc tính cố định
+
+public final class Vehicle {
     private final char symbol;
     private final int length;
     private final Orientation orientation;
-    // thuộc tính thay đổi khi xe di chuyển(toạ độ)
-    private int row;
-    private int col;
+    private final int row;
+    private final int col;
 
     public Vehicle(char symbol, int length, Orientation orientation, int row, int col) {
         this.symbol = symbol;
@@ -16,60 +16,62 @@ public class Vehicle{
         this.row = row;
         this.col = col;
     }
-    // tạo các Getter chỉ đọc
-    public char getSymbol(){
+
+    public char getSymbol() {
         return symbol;
     }
-    public int getLength(){
+
+    public int getLength() {
         return length;
     }
-    public Orientation getOrientation(){
+
+    public Orientation getOrientation() {
         return orientation;
     }
-    // tạo các getter và setter cho toạ độ
-    public int getRow(){
+
+    public int getRow() {
         return row;
     }
-    public void setRow(int row){
-        this.row=row;
-    }
-    public int getCol(){
+
+    public int getCol() {
         return col;
     }
-    public void setCol(int col){
-        this.col=col;
+
+    // Tạo ra một đối tượng Vehicle mới ở vị trí mới thay vì sửa đối tượng cũ
+    public Vehicle withPosition(int newRow, int newCol) {
+        return new Vehicle(this.symbol, this.length, this.orientation, newRow, newCol);
     }
 
-    // Kiểm tra xem có phải xe target ko("xe target được mặc định là X")
-    public boolean isPlayerTarget(){
+    public boolean isPlayerTarget() {
         return this.symbol == 'A';
     }
-    public boolean isAiTarget(){
+
+    public boolean isAiTarget() {
         return this.symbol == 'B';
     }
 
-    // So sánh 2 xe: Hai xe được coi là 1 nếu cùng  1 kí hiệu symbol
+    public boolean isOccupying(int r, int c) {
+        if (this.orientation == Orientation.HORIZONTAL) {
+            return (r == this.row) && (c >= this.col) && (c <= this.col + this.length - 1);
+        } else {
+            return (c == this.col) && (r >= this.row) && (r <= this.row + this.length - 1);
+        }
+    }
+
     @Override
-    public boolean equals(Object o){
-        if (this ==o) return true;
-        if(o == null || getClass() != o.getClass()) return false;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
         Vehicle vehicle = (Vehicle) o;
-        return symbol == vehicle.symbol;
+        return symbol == vehicle.symbol
+                && length == vehicle.length
+                && row == vehicle.row
+                && col == vehicle.col
+                && orientation == vehicle.orientation;
     }
-    // hashcode bắt buộc phải đi cùng equals để dùng được trong set và map
+
     @Override
-    public int hashCode(){
-        return Objects.hash(symbol);
+    public int hashCode() {
+        return Objects.hash(symbol, length, orientation, row, col);
     }
-
 }
-
-
-
-
-
-
-
-
-
-

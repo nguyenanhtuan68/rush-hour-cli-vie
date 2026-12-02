@@ -15,7 +15,7 @@
     </properties>
 
     <dependencies>
-        <!-- 1. JUnit 5 dành cho Unit Test -->
+        <!-- 1. JUnit 5 for Unit Testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -23,7 +23,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- 2. Mockito dành cho việc Mocking trong Test -->
+        <!-- 2. Mockito for Mocking in Tests -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
@@ -31,17 +31,34 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- 3. Logback dành cho Logging -->
+        <!-- 3. Logback for Logging -->
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
             <version>1.5.3</version>
         </dependency>
+
+        <!-- 4. H2 In-Memory Database -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.2.220</version>
+        </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Plugin 1: Cấu hình Main Class làm belépési pont -->
+            <!-- Maven Surefire plugin: JUnit 5 test runner -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <useModulePath>false</useModulePath>
+                </configuration>
+            </plugin>
+
+            <!-- Plugin 1: Main Class configuration -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -55,7 +72,7 @@
                 </configuration>
             </plugin>
 
-            <!-- Plugin 2: Đóng gói ra file JAR chứa đầy đủ phụ thuộc (Fat JAR) -->
+            <!-- Plugin 2: Fat JAR packaging -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
@@ -81,11 +98,11 @@
                 </executions>
             </plugin>
 
-            <!-- Plugin 3: Đo độ bao phủ mã nguồn JaCoCo (Yêu cầu tối thiểu 80%) -->
+            <!-- Plugin 3: JaCoCo code coverage (minimum 80%) -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.11</version>
+                <version>0.8.12</version>
                 <executions>
                     <execution>
                         <goals>
@@ -126,7 +143,7 @@
                 </executions>
             </plugin>
 
-            <!-- Plugin 4: Tự động kiểm tra chuẩn Clean Code / Format bằng Checkstyle -->
+            <!-- Plugin 4: Checkstyle -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>

@@ -3,7 +3,7 @@ package hu.nye.progtech.model;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Board {
+public final class Board {
     private final int rows;
     private final int cols;
     private final Map<Character, Vehicle> vehicles;
@@ -11,7 +11,8 @@ public class Board {
     public Board(int rows, int cols, Map<Character, Vehicle> vehicles) {
         this.rows = rows;
         this.cols = cols;
-        this.vehicles = new HashMap<>(vehicles);
+        // Map.copyOf tạo ra bản sao bất biến (unmodifiable) - chuẩn Java 21
+        this.vehicles = Map.copyOf(vehicles);
     }
 
     public int getRows() {
@@ -23,52 +24,30 @@ public class Board {
     }
 
     public Map<Character, Vehicle> getVehicles() {
-        return new HashMap<>(vehicles);
+        return vehicles; // Đã bất biến sẵn nên trả về trực tiếp rất an toàn
     }
-    // lấy ra một chiếc xe cụ thể dụa vào kí tự(symbol) -> nếu ko ìm thấy xe thì trả về null
-    public Vehicle getVehicle(char symbol){
+
+    public Vehicle getVehicle(char symbol) {
         return vehicles.get(symbol);
     }
-    // kiểm tra xem liệu rằng nước đi tới toạ độ (r,c) có hợp lệ"nằm trong bàn cờ" hay ko
-    public boolean isInsideBoard(int r, int c){
-        return 0 <=r && r < rows && 0 <= c && c < cols;
+
+    public boolean isInsideBoard(int r, int c) {
+        return 0 <= r && r < rows && 0 <= c && c < cols;
     }
 
+    public boolean isCellEmpty(int r, int c) {
+        for (Vehicle v : vehicles.values()) {
+            if (v.isOccupying(r, c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Tạo ra một Board mới với chiếc xe đã di chuyển, Board cũ giữ nguyên
+    public Board withUpdatedVehicle(Vehicle updatedVehicle) {
+        Map<Character, Vehicle> newVehicles = new HashMap<>(this.vehicles);
+        newVehicles.put(updatedVehicle.getSymbol(), updatedVehicle);
+        return new Board(this.rows, this.cols, newVehicles);
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
