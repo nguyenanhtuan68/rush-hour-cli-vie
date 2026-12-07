@@ -10,6 +10,9 @@ public final class Vehicle {
     private final int col;
 
     public Vehicle(char symbol, int length, Orientation orientation, int row, int col) {
+        if (length < 2) {
+            throw new IllegalArgumentException("Vehicle length must be at least 2");
+        }
         this.symbol = symbol;
         this.length = length;
         this.orientation = orientation;
@@ -60,8 +63,12 @@ public final class Vehicle {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Vehicle vehicle = (Vehicle) o;
         return symbol == vehicle.symbol
                 && length == vehicle.length

@@ -2,6 +2,8 @@ package hu.nye.progtech.persistence;
 
 import hu.nye.progtech.model.Board;
 import hu.nye.progtech.model.Vehicle;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -17,6 +19,8 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class GameSaveDao {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(GameSaveDao.class);
 
     private final String jdbcUrl;
     private final String user;
@@ -44,6 +48,7 @@ public class GameSaveDao {
             pst.setBoolean(2, isPlayerATurn);
             pst.setString(3, boardData);
             pst.executeUpdate();
+            LOGGER.info("Saved game '{}' (isPlayerATurn={})", name, isPlayerATurn);
         }
     }
 
@@ -73,12 +78,14 @@ public class GameSaveDao {
             pst.setInt(1, id);
             try (ResultSet rs = pst.executeQuery()) {
                 if (!rs.next()) {
+                    LOGGER.warn("Saved game not found for ID: {}", id);
                     return Optional.empty();
                 }
                 boolean isPlayerATurn = rs.getBoolean("IS_PLAYER_A_TURN");
                 String boardData = rs.getString("BOARD_DATA");
                 List<String> lines = Arrays.asList(boardData.split(";"));
                 Board board = boardLoader.parse(lines);
+                LOGGER.info("Loaded game ID {} (isPlayerATurn={})", id, isPlayerATurn);
                 return Optional.of(new LoadedGame(board, isPlayerATurn));
             }
         }
