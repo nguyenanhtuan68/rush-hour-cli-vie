@@ -38,7 +38,7 @@
             <version>1.5.3</version>
         </dependency>
 
-        <!-- 4. H2 In-Memory Database -->
+        <!-- 4. H2 Embedded Database -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
